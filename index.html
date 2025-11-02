@@ -53,14 +53,14 @@
     <li>
       <details id="intro-array" data-info="intro">
         <summary><code>¿Qué es un Array?</code></summary>
-        <p class="resumen">Un array es una “caja” con varios compartimentos donde puedes guardar cosas en orden.</p>
+        <p class="resumen">Un array es una lista ordenada con compartimentos numerados donde puedes guardar valores.</p>
 
         <div class="block explicacion">
           <strong>Explicación:</strong>
           <p>
             Un array (o “arreglo”) es una forma de agrupar varios datos en una sola variable.
-            Puedes imaginarlo como una caja con compartimentos numerados, empezando desde el 0.
-            Cada compartimento guarda un valor.
+            Puedes imaginarlo como una lista de casilleros numerados, empezando desde el 0,
+            donde cada casillero guarda un valor.
           </p>
 
           <p>
@@ -68,10 +68,10 @@
           </p>
 
           <pre><code>
-Lugar | Contenido
-0     | "manzana"
-1     | "pera"
-2     | "banana"
+Casillero | Contenido
+0         | "manzana"
+1         | "pera"
+2         | "banana"
           </code></pre>
 
           <p>
@@ -130,13 +130,13 @@ Array.isArray("manzana");            // false
         <div class="block explicacion">
           <strong>Explicación:</strong>
           <p>
-            <code>Array.of()</code> crea una nueva “caja” (array) con exactamente los elementos que tú le pases.
+            <code>Array.of()</code> crea una nueva lista ordenada (array) con exactamente los elementos que tú le pases.
             Es más seguro que usar <code>new Array()</code>, que a veces se confunde con longitudes.
           </p>
 
           <p>
-            Por ejemplo, <code>new Array(3)</code> crea una caja vacía con 3 huecos, mientras que
-            <code>Array.of(3)</code> crea una caja con un solo número: 3.
+            Por ejemplo, <code>new Array(3)</code> crea una lista vacía con 3 casilleros, mientras que
+            <code>Array.of(3)</code> crea una lista con un solo número: 3.
           </p>
 
           <ul>
@@ -155,7 +155,7 @@ Array.of(1, 2, 3);   // 👉 [1, 2, 3]
 Array.of("hola");    // 👉 ["hola"]
 
 // Comparación
-new Array(3);  // 👉 [ <3 espacios vacíos> ]
+new Array(3);  // 👉 [ <3 casilleros vacíos> ]
 Array.of(3);   // 👉 [3]
           </code>
         </div>
@@ -171,11 +171,11 @@ Array.of(3);   // 👉 [3]
         <div class="block explicacion">
           <strong>Explicación:</strong>
           <p>
-            <code>Array.from()</code> crea una caja nueva (array) a partir de algo que <em>se puede recorrer</em>,  
+            <code>Array.from()</code> crea una lista ordenada nueva (array) a partir de algo que <em>se puede recorrer</em>,  
             como una palabra, un conjunto (<code>Set</code>) o una lista del navegador.
           </p>
           <p>
-            También puede aplicar una función a cada elemento mientras los mete en la nueva caja, 
+            También puede aplicar una función a cada elemento mientras los pone en los casilleros de la nueva lista, 
             como si los transformara al vuelo.
           </p>
 
@@ -191,15 +191,12 @@ Array.of(3);   // 👉 [3]
         <div class="block ejemplo">
           <strong>Ejemplo:</strong>
           <code>
-// De texto a array de letras
 Array.from("hola");
 // 👉 ["h", "o", "l", "a"]
 
-// De Set a array (quita duplicados)
 Array.from(new Set([1, 2, 2, 3]));
 // 👉 [1, 2, 3]
 
-// Aplicando transformación
 Array.from([1, 2, 3], n => n * 2);
 // 👉 [2, 4, 6]
           </code>
@@ -211,18 +208,18 @@ Array.from([1, 2, 3], n => n * 2);
     <li>
       <details id="p-length" data-prop="length">
         <summary><code>.length</code> (propiedad)</summary>
-        <p class="resumen">Dice cuántos elementos hay dentro de la caja (array).</p>
+        <p class="resumen">Dice cuántos elementos hay dentro de la lista ordenada (array).</p>
 
         <div class="block explicacion">
           <strong>Explicación:</strong>
           <p>
-            La propiedad <code>.length</code> muestra el tamaño del array, es decir, cuántos elementos tiene.
-            Si cambias su valor a un número menor, el array se recorta automáticamente.
+            La propiedad <code>.length</code> muestra el tamaño del array, es decir, cuántos casilleros ocupados tiene.
+            Si cambias su valor a un número menor, la lista se recorta automáticamente.
           </p>
 
           <ul>
             <li><em>Lectura:</em> saber cuántos elementos hay.</li>
-            <li><em>Escritura:</em> recortar el array reduciendo su tamaño.</li>
+            <li><em>Escritura:</em> recortar la lista reduciendo su tamaño.</li>
             <li><em>No es un método,</em> sino una propiedad.</li>
           </ul>
 
@@ -244,6 +241,7 @@ console.log(frutas);        // 👉 ["manzana", "pera"]
 
   </ul>
 </section>
+
 
 
     <!-- Métodos de iteración (no modifican el array) -->
@@ -1068,13 +1066,13 @@ console.log(numeros.toString()); // 👉 "1,2,3"
         <div class="block explicacion">
           <strong>Explicación:</strong>
           <p>
-            Si tienes cajas dentro de cajas, <code>flat()</code> las abre y mete todo el contenido
-            en una sola capa.  
-            Puedes decidir cuántos niveles de profundidad aplanar.
+            Imagina que tienes una lista de casilleros, algunos de ellos contienen otros casilleros dentro. 
+            <code>flat()</code> abre esos casilleros internos y coloca todo el contenido en una sola lista de casilleros.  
+            Puedes decidir cuántos niveles de casilleros internos quieres desplegar.
           </p>
           <ul>
             <li><em>Forma:</em> <code>arr.flat(profundidad = 1)</code></li>
-            <li><em>Devuelve:</em> un nuevo array aplanado.</li>
+            <li><em>Devuelve:</em> una nueva lista aplanada.</li>
             <li><em>No modifica</em> el original.</li>
           </ul>
         </div>
