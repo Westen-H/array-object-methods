@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Librería de Métodos — Organización por categorías (demo mínima)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>📚 Librería JS — Arrays & Objetos</h1>
+
+  <!-- Botón tema -->
+  <button id="themeButton" class="theme-toggle" type="button" aria-pressed="false" title="Alternar tema">🌙</button>
+
+  <!-- Índice / Nav en lista -->
+<nav aria-label="Índice">
+  <ul>
+    <li><a href="#arr-creacion-prop">Creación y propiedades</a></li>
+    <li><a href="#arr-iteracion-nonmut">Iteración (no modifican)</a></li>
+    <li><a href="#arr-busqueda">Búsqueda e inspección</a></li>
+    <li><a href="#arr-modificadores">Modifican el array</a></li>
+    <li><a href="#arr-union">Unión y conversión</a></li>
+    <li><a href="#arr-iteradores">Iteradores</a></li>
+    <li><a href="#obj-creacion-prop">Objetos — Creación</a></li>
+    <li><a href="#obj-enumeracion-extraccion">Objetos — Enumeración</a></li>
+    <li><a href="#obj-comprobaciones">Objetos — Comprobaciones</a></li>
+    <li><a href="#obj-congelacion-sellado-ext">Objetos — Congelar/Sellar</a></li>
+    <li><a href="#obj-prototipos-herencia">Objetos — Prototipos</a></li>
+    <li><a href="#obj-conversion-representacion">Objetos — Conversión</a></li>
+  </ul>
+</nav>
+
+</header>
+
+
+<main id="contenido" role="main">
+
+  <!-- =========================
+       🧩 MÉTODOS DE ARRAYS
+  ========================== -->
+  <section id="arrays" aria-labelledby="titulo-arrays">
+    <h1 id="titulo-arrays">🧩 MÉTODOS DE ARRAYS (Array)</h1>
+
+    <!-- Creación y propiedades -->
+<!-- 🧩 ARRAYS — Creación y propiedades -->
+<section id="arr-creacion-prop" class="categoria" aria-labelledby="h2-arr-creacion-prop">
+  <h2 id="h2-arr-creacion-prop" data-accordion="group">🔹 Creación y propiedades</h2>
+  <ul class="metodos" role="list" hidden>
+
+    <!-- 1. ¿Qué es un array? -->
+    <li>
+      <details id="intro-array" data-info="intro">
+        <summary><code>¿Qué es un Array?</code></summary>
+        <p class="resumen">Un array es una “caja” con varios compartimentos donde puedes guardar cosas en orden.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Un array (o “arreglo”) es una forma de agrupar varios datos en una sola variable.
+            Puedes imaginarlo como una caja con compartimentos numerados, empezando desde el 0.
+            Cada compartimento guarda un valor.
+          </p>
+
+          <p>
+            Ejemplo visual:
+          </p>
+
+          <pre><code>
+Lugar | Contenido
+0     | "manzana"
+1     | "pera"
+2     | "banana"
+          </code></pre>
+
+          <p>
+            Así, si guardas <code>let frutas = ["manzana", "pera", "banana"];</code>,
+            <code>frutas[0]</code> vale "manzana" y <code>frutas[2]</code> vale "banana".
+          </p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let frutas = ["manzana", "pera", "banana"];
+console.log(frutas[1]); // 👉 "pera"
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- 2. Array.isArray() -->
+    <li>
+      <details id="m-array-isarray" data-method="Array.isArray">
+        <summary><code>Array.isArray()</code></summary>
+        <p class="resumen">Sirve para preguntar si algo es realmente un array.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            A veces no estás seguro si una variable es un array o no.  
+            Por ejemplo, una cadena ("hola") parece una lista de letras, pero no es un array.  
+            <code>Array.isArray()</code> te lo aclara: devuelve <code>true</code> si es un array, y <code>false</code> si no lo es.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> responde “sí” o “no” a la pregunta: ¿esto es un array?</li>
+            <li><em>Por qué es útil:</em> evita errores cuando una función espera recibir un array.</li>
+            <li><em>No cambia nada:</em> solo comprueba el tipo.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>Array.isArray(valor)</code> → <code>true</code> o <code>false</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+Array.isArray(["manzana", "pera"]);  // true
+Array.isArray("manzana");            // false
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- 3. Array.of() -->
+    <li>
+      <details id="m-array-of" data-method="Array.of">
+        <summary><code>Array.of()</code></summary>
+        <p class="resumen">Crea un array con los elementos que le des, uno por uno, sin confundir números con espacios.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>Array.of()</code> crea una nueva “caja” (array) con exactamente los elementos que tú le pases.
+            Es más seguro que usar <code>new Array()</code>, que a veces se confunde con longitudes.
+          </p>
+
+          <p>
+            Por ejemplo, <code>new Array(3)</code> crea una caja vacía con 3 huecos, mientras que
+            <code>Array.of(3)</code> crea una caja con un solo número: 3.
+          </p>
+
+          <ul>
+            <li><em>Qué hace:</em> crea un array nuevo con los valores que tú le das.</li>
+            <li><em>Por qué usarlo:</em> evita la confusión de <code>Array(3)</code>.</li>
+            <li><em>No muta</em> nada; siempre devuelve un nuevo array.</li>
+          </ul>
+
+          <p><strong>Regla rápida:</strong> <code>Array.of(a,b,c)</code> → <code>[a,b,c]</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+Array.of(1, 2, 3);   // 👉 [1, 2, 3]
+Array.of("hola");    // 👉 ["hola"]
+
+// Comparación
+new Array(3);  // 👉 [ <3 espacios vacíos> ]
+Array.of(3);   // 👉 [3]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- 4. Array.from() -->
+    <li>
+      <details id="m-array-from" data-method="Array.from">
+        <summary><code>Array.from()</code></summary>
+        <p class="resumen">Convierte algo que se puede recorrer (como un texto o Set) en un array real.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>Array.from()</code> crea una caja nueva (array) a partir de algo que <em>se puede recorrer</em>,  
+            como una palabra, un conjunto (<code>Set</code>) o una lista del navegador.
+          </p>
+          <p>
+            También puede aplicar una función a cada elemento mientras los mete en la nueva caja, 
+            como si los transformara al vuelo.
+          </p>
+
+          <ul>
+            <li><em>Qué hace:</em> convierte un iterable en un array.</li>
+            <li><em>Extra:</em> puede transformar cada valor durante la conversión.</li>
+            <li><em>No cambia</em> el original.</li>
+          </ul>
+
+          <p><strong>Regla rápida:</strong> <code>Array.from(origen, función?)</code> → array</p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+// De texto a array de letras
+Array.from("hola");
+// 👉 ["h", "o", "l", "a"]
+
+// De Set a array (quita duplicados)
+Array.from(new Set([1, 2, 2, 3]));
+// 👉 [1, 2, 3]
+
+// Aplicando transformación
+Array.from([1, 2, 3], n => n * 2);
+// 👉 [2, 4, 6]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- 5. .length -->
+    <li>
+      <details id="p-length" data-prop="length">
+        <summary><code>.length</code> (propiedad)</summary>
+        <p class="resumen">Dice cuántos elementos hay dentro de la caja (array).</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            La propiedad <code>.length</code> muestra el tamaño del array, es decir, cuántos elementos tiene.
+            Si cambias su valor a un número menor, el array se recorta automáticamente.
+          </p>
+
+          <ul>
+            <li><em>Lectura:</em> saber cuántos elementos hay.</li>
+            <li><em>Escritura:</em> recortar el array reduciendo su tamaño.</li>
+            <li><em>No es un método,</em> sino una propiedad.</li>
+          </ul>
+
+          <p><strong>Regla rápida:</strong> <code>arr.length</code> devuelve un número.</p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let frutas = ["manzana", "pera", "banana"];
+console.log(frutas.length); // 👉 3
+
+frutas.length = 2;          // recorta el array
+console.log(frutas);        // 👉 ["manzana", "pera"]
+          </code>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+</section>
+
+
+    <!-- Métodos de iteración (no modifican el array) -->
+<!-- 🧩 ARRAYS — Métodos de iteración (no modifican el array) -->
+<section id="arr-iteracion-nonmut" class="categoria" aria-labelledby="h2-arr-iteracion-nonmut">
+  <h2 id="h2-arr-iteracion-nonmut" data-accordion="group">🔹 Métodos de iteración (no modifican el array)</h2>
+  <ul class="metodos" role="list" hidden>
+
+    <!-- forEach -->
+    <li>
+      <details id="m-forEach" data-method="forEach">
+        <summary><code>forEach()</code></summary>
+        <p class="resumen">Ejecuta una acción con cada elemento, sin crear ni devolver nada.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>forEach()</code> sirve para “recorrer” el array y hacer algo con cada elemento:
+            mostrarlo, sumarlo, imprimirlo en pantalla… pero **no devuelve un nuevo array**.
+          </p>
+          <p>
+            Piensa en él como un ayudante que pasa por cada compartimento de la caja y ejecuta una
+            orden que tú le das, una vez por elemento.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> aplica una función a cada elemento.</li>
+            <li><em>Qué devuelve:</em> nada (<code>undefined</code>).</li>
+            <li><em>Para qué usarlo:</em> cuando solo necesitas realizar acciones, no crear nuevos datos.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>arr.forEach((valor, índice) => ...)</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let frutas = ["manzana", "pera", "banana"];
+frutas.forEach((fruta, i) => {
+  console.log(i, fruta);
+});
+// 👉 0 "manzana"
+// 👉 1 "pera"
+// 👉 2 "banana"
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- map -->
+    <li>
+      <details id="m-map" data-method="map">
+        <summary><code>map()</code></summary>
+        <p class="resumen">Crea un nuevo array transformando cada elemento del original.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>map()</code> recorre el array y genera **una nueva caja** con los resultados
+            de aplicar una función a cada elemento.  
+            Es como tomar una bandeja de frutas y transformarlas: las originales quedan igual, 
+            pero obtienes una nueva bandeja con las frutas ya peladas o cortadas.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> crea un array nuevo con los resultados de la función.</li>
+            <li><em>No modifica</em> el original.</li>
+            <li><em>Devuelve:</em> un array de la misma longitud.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>nuevo = arr.map(x => transformar(x))</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let numeros = [1, 2, 3];
+let dobles = numeros.map(n => n * 2);
+
+console.log(dobles);   // 👉 [2, 4, 6]
+console.log(numeros);  // 👉 [1, 2, 3] (sin cambios)
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- filter -->
+    <li>
+      <details id="m-filter" data-method="filter">
+        <summary><code>filter()</code></summary>
+        <p class="resumen">Crea un nuevo array con los elementos que cumplen una condición.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>filter()</code> revisa todos los elementos y construye una nueva caja 
+            solo con los que cumplen la condición que tú decidas.
+            Es como pasar la caja por un colador: se quedan solo los que “pasan el filtro”.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> selecciona elementos que cumplan una condición.</li>
+            <li><em>No modifica</em> el original; devuelve una nueva lista.</li>
+            <li><em>Devuelve:</em> array con los elementos aprobados por el filtro.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>nuevo = arr.filter(x => condición)</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let numeros = [1, 2, 3, 4, 5, 6];
+let pares = numeros.filter(n => n % 2 === 0);
+
+console.log(pares); // 👉 [2, 4, 6]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- reduce -->
+    <li>
+      <details id="m-reduce" data-method="reduce">
+        <summary><code>reduce()</code></summary>
+        <p class="resumen">Combina todos los elementos en un único valor.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>reduce()</code> toma todos los elementos de un array y los “reduce” a un único resultado.
+            Por ejemplo, si sumas todos los números, o unes palabras en una frase.
+          </p>
+          <p>
+            Funciona con un “acumulador” (el resultado parcial) que se va actualizando
+            con cada elemento.  
+            Piensa en ello como pasar por cada compartimento y acumular algo en una libreta.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> combina los valores paso a paso.</li>
+            <li><em>Devuelve:</em> un solo resultado (número, texto, objeto...).</li>
+            <li><em>No modifica</em> el array original.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>arr.reduce((acum, actual) => nuevo, valorInicial)</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let numeros = [1, 2, 3, 4];
+let suma = numeros.reduce((acum, n) => acum + n, 0);
+
+console.log(suma); // 👉 10
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- reduceRight -->
+    <li>
+      <details id="m-reduceRight" data-method="reduceRight">
+        <summary><code>reduceRight()</code></summary>
+        <p class="resumen">Hace lo mismo que reduce(), pero empieza desde el final del array.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Igual que <code>reduce()</code>, pero el recorrido se hace de derecha a izquierda.
+            Es útil cuando el orden de los elementos importa, por ejemplo al construir textos o árboles.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> acumula valores de derecha a izquierda.</li>
+            <li><em>Devuelve:</em> un único resultado final.</li>
+            <li><em>No cambia</em> el array original.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+["a", "b", "c"].reduceRight((acc, letra) => acc + letra, "");
+// 👉 "cba"
+          </code>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+</section>
+
+
+    <!-- Métodos de búsqueda e inspección -->
+<!-- 🧩 ARRAYS — Métodos de búsqueda e inspección -->
+<section id="arr-busqueda" class="categoria" aria-labelledby="h2-arr-busqueda">
+  <h2 id="h2-arr-busqueda" data-accordion="group">🔹 Métodos de búsqueda e inspección</h2>
+  <ul class="metodos" role="list" hidden>
+
+    <!-- includes -->
+    <li>
+      <details id="m-includes" data-method="includes">
+        <summary><code>includes()</code></summary>
+        <p class="resumen">Comprueba si el array contiene un elemento concreto.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>includes()</code> responde a la pregunta “¿esto está dentro de mi caja?”  
+            Devuelve <code>true</code> si el valor existe y <code>false</code> si no.
+          </p>
+          <p>
+            Es muy útil para verificar si un elemento está presente antes de hacer algo con él,
+            como evitar duplicados o confirmar selecciones.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> busca un valor exacto dentro del array.</li>
+            <li><em>Devuelve:</em> <code>true</code> o <code>false</code>.</li>
+            <li><em>Sensible</em> a mayúsculas/minúsculas (en textos).</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>arr.includes(valor)</code> → booleano</p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let frutas = ["manzana", "pera", "banana"];
+frutas.includes("pera");     // 👉 true
+frutas.includes("naranja");  // 👉 false
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- indexOf -->
+    <li>
+      <details id="m-indexOf" data-method="indexOf">
+        <summary><code>indexOf()</code></summary>
+        <p class="resumen">Devuelve la posición del primer elemento que coincide con el valor.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>indexOf()</code> busca la primera aparición de un valor y devuelve su número de posición (índice).
+            Si no lo encuentra, devuelve <code>-1</code>.
+          </p>
+          <p>
+            Es como preguntar: “¿en qué compartimento está esto?”  
+            Si no está en la caja, responde “en ninguno”.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> busca de izquierda a derecha.</li>
+            <li><em>Devuelve:</em> un número o <code>-1</code> si no lo encuentra.</li>
+            <li><em>Para qué sirve:</em> encontrar posiciones concretas.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let numeros = [10, 20, 30, 20];
+numeros.indexOf(20);  // 👉 1
+numeros.indexOf(50);  // 👉 -1
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- lastIndexOf -->
+    <li>
+      <details id="m-lastIndexOf" data-method="lastIndexOf">
+        <summary><code>lastIndexOf()</code></summary>
+        <p class="resumen">Devuelve el índice de la última coincidencia encontrada.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Igual que <code>indexOf()</code>, pero empieza a buscar desde el final del array hacia el principio.  
+            Es útil cuando un mismo valor aparece varias veces y quieres saber su última posición.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> busca de derecha a izquierda.</li>
+            <li><em>Devuelve:</em> índice o <code>-1</code>.</li>
+            <li><em>No modifica</em> el array.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let numeros = [10, 20, 30, 20];
+numeros.lastIndexOf(20);  // 👉 3
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- find -->
+    <li>
+      <details id="m-find" data-method="find">
+        <summary><code>find()</code></summary>
+        <p class="resumen">Devuelve el primer elemento que cumple una condición.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>find()</code> busca dentro del array y devuelve **el primer valor que cumple** la condición que le des.
+            Si ninguno cumple, devuelve <code>undefined</code>.
+          </p>
+          <p>
+            Imagina que buscas la primera fruta amarilla: el método se detiene en cuanto la encuentra.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> busca un valor según una condición personalizada.</li>
+            <li><em>Devuelve:</em> el elemento o <code>undefined</code>.</li>
+            <li><em>No cambia</em> el array original.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>arr.find(x => condición)</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let numeros = [3, 7, 12, 5, 8];
+let mayorQue10 = numeros.find(n => n > 10);
+
+console.log(mayorQue10); // 👉 12
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- findIndex -->
+    <li>
+      <details id="m-findIndex" data-method="findIndex">
+        <summary><code>findIndex()</code></summary>
+        <p class="resumen">Devuelve la posición (índice) del primer elemento que cumple una condición.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Igual que <code>find()</code>, pero en lugar del valor devuelve su posición.
+            Si nada cumple, devuelve <code>-1</code>.
+          </p>
+          <p>
+            Es ideal cuando necesitas saber “dónde está” el elemento que buscas, no solo su valor.
+          </p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let edades = [12, 17, 19, 21];
+let posAdulto = edades.findIndex(e => e >= 18);
+
+console.log(posAdulto); // 👉 2 (el primer mayor de edad)
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- some -->
+    <li>
+      <details id="m-some" data-method="some">
+        <summary><code>some()</code></summary>
+        <p class="resumen">Devuelve true si al menos un elemento cumple la condición.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>some()</code> revisa el array y contesta: “¿hay al menos uno que cumpla esto?”
+            Si encuentra uno solo, se detiene y devuelve <code>true</code>.  
+            Si ninguno cumple, devuelve <code>false</code>.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> comprueba si existe algún elemento que cumpla la condición.</li>
+            <li><em>Devuelve:</em> <code>true</code> o <code>false</code>.</li>
+            <li><em>Se detiene</em> en la primera coincidencia.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>arr.some(x => condición)</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let notas = [4, 5, 9, 2];
+notas.some(n => n >= 9); // 👉 true (hay un sobresaliente)
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- every -->
+    <li>
+      <details id="m-every" data-method="every">
+        <summary><code>every()</code></summary>
+        <p class="resumen">Devuelve true si todos los elementos cumplen la condición.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>every()</code> hace la comprobación opuesta a <code>some()</code>:  
+            revisa todos los elementos y solo devuelve <code>true</code> si **todos** cumplen la condición.
+            Si encuentra uno que no cumple, se detiene y devuelve <code>false</code>.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> comprueba si todos los valores cumplen una regla.</li>
+            <li><em>Devuelve:</em> <code>true</code> o <code>false</code>.</li>
+            <li><em>Se detiene</em> al primer fallo.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>arr.every(x => condición)</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let edades = [18, 22, 30, 19];
+edades.every(e => e >= 18); // 👉 true (todos son mayores)
+          </code>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+</section>
+
+
+    <!-- Métodos que modifican el array original -->
+<!-- 🧩 ARRAYS — Métodos que modifican el array original -->
+<section id="arr-modificadores" class="categoria" aria-labelledby="h2-arr-modificadores">
+  <h2 id="h2-arr-modificadores" data-accordion="group">🔹 Métodos que modifican el array original</h2>
+  <ul class="metodos" role="list" hidden>
+
+    <!-- push -->
+    <li>
+      <details id="m-push" data-method="push">
+        <summary><code>push()</code></summary>
+        <p class="resumen">Agrega uno o más elementos al final del array.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>push()</code> mete cosas nuevas al final de la caja (array).  
+            Es como añadir más frutas al fondo de una cesta.  
+            **Modifica el array original** y además devuelve el nuevo tamaño.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> añade elementos al final.</li>
+            <li><em>Devuelve:</em> la nueva longitud del array.</li>
+            <li><em>Modifica</em> el array directamente.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>arr.push(elementos...)</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let frutas = ["manzana", "pera"];
+frutas.push("banana");
+console.log(frutas); // 👉 ["manzana", "pera", "banana"]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- pop -->
+    <li>
+      <details id="m-pop" data-method="pop">
+        <summary><code>pop()</code></summary>
+        <p class="resumen">Elimina el último elemento y lo devuelve.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>pop()</code> saca el último elemento de la caja y te lo entrega.
+            Es como quitar la última fruta que pusiste en la cesta.
+            El array se acorta una posición.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> quita el último valor.</li>
+            <li><em>Devuelve:</em> el valor eliminado.</li>
+            <li><em>Modifica</em> el array original.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let frutas = ["manzana", "pera", "banana"];
+let ultima = frutas.pop();
+
+console.log(ultima); // 👉 "banana"
+console.log(frutas); // 👉 ["manzana", "pera"]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- shift -->
+    <li>
+      <details id="m-shift" data-method="shift">
+        <summary><code>shift()</code></summary>
+        <p class="resumen">Elimina el primer elemento y lo devuelve.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>shift()</code> quita el primer elemento del array, moviendo el resto hacia la izquierda.  
+            Es como sacar la fruta que estaba en el primer hueco de la caja.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> elimina el elemento en la posición 0.</li>
+            <li><em>Devuelve:</em> el valor eliminado.</li>
+            <li><em>Modifica</em> el array original.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let numeros = [10, 20, 30];
+let primero = numeros.shift();
+
+console.log(primero); // 👉 10
+console.log(numeros); // 👉 [20, 30]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- unshift -->
+    <li>
+      <details id="m-unshift" data-method="unshift">
+        <summary><code>unshift()</code></summary>
+        <p class="resumen">Agrega uno o más elementos al principio del array.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>unshift()</code> funciona como <code>push()</code> pero en la parte frontal:
+            añade elementos al inicio y mueve los demás una posición hacia adelante.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> añade al principio.</li>
+            <li><em>Devuelve:</em> el nuevo tamaño del array.</li>
+            <li><em>Modifica</em> el original.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let colores = ["verde", "azul"];
+colores.unshift("rojo");
+
+console.log(colores); // 👉 ["rojo", "verde", "azul"]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- splice -->
+    <li>
+      <details id="m-splice" data-method="splice">
+        <summary><code>splice()</code></summary>
+        <p class="resumen">Añade, reemplaza o elimina elementos en cualquier posición.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>splice()</code> es el “cuchillo suizo” de los arrays.  
+            Puede cortar, quitar o insertar elementos en medio de la caja.
+            Cambia directamente el array original y devuelve los elementos eliminados.
+          </p>
+          <ul>
+            <li><em>Forma básica:</em> <code>arr.splice(inicio, cantidad, nuevos...)</code></li>
+            <li><em>inicio:</em> posición donde empieza.</li>
+            <li><em>cantidad:</em> cuántos eliminar.</li>
+            <li><em>nuevos:</em> elementos opcionales a insertar.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let frutas = ["manzana", "pera", "banana", "kiwi"];
+
+// Elimina 1 elemento desde posición 1
+frutas.splice(1, 1); 
+// 👉 ["manzana", "banana", "kiwi"]
+
+// Inserta elementos
+frutas.splice(1, 0, "uva", "mango");
+// 👉 ["manzana", "uva", "mango", "banana", "kiwi"]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- sort -->
+    <li>
+      <details id="m-sort" data-method="sort">
+        <summary><code>sort()</code></summary>
+        <p class="resumen">Ordena los elementos del array (por defecto como texto).</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>sort()</code> organiza los elementos **directamente dentro del array**.
+            Por defecto los convierte a texto antes de comparar, lo cual puede dar resultados inesperados con números.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> ordena el array actual.</li>
+            <li><em>Por defecto:</em> orden alfabético como texto.</li>
+            <li><em>Personalizado:</em> puedes pasar una función para ordenar por números o reglas propias.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>arr.sort((a,b) => a - b)</code> → orden numérico ascendente</p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let numeros = [10, 5, 20, 1];
+numeros.sort();
+console.log(numeros); // 👉 [1, 10, 20, 5] ❌ (texto)
+
+numeros.sort((a, b) => a - b);
+console.log(numeros); // 👉 [1, 5, 10, 20] ✅ (numérico)
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- reverse -->
+    <li>
+      <details id="m-reverse" data-method="reverse">
+        <summary><code>reverse()</code></summary>
+        <p class="resumen">Invierte el orden de los elementos.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>reverse()</code> da la vuelta completa al array: el último pasa al principio y el primero al final.
+            Cambia directamente el contenido del array original.
+          </p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let letras = ["a", "b", "c"];
+letras.reverse();
+console.log(letras); // 👉 ["c", "b", "a"]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- fill -->
+    <li>
+      <details id="m-fill" data-method="fill">
+        <summary><code>fill()</code></summary>
+        <p class="resumen">Rellena el array con un mismo valor.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>fill()</code> sobrescribe los valores del array con un mismo elemento, 
+            desde una posición inicial hasta una final (sin incluirla).
+          </p>
+          <ul>
+            <li><em>Forma:</em> <code>arr.fill(valor, inicio?, fin?)</code></li>
+            <li><em>Modifica</em> el original.</li>
+            <li>Útil para inicializar o reiniciar arrays.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let casillas = [0, 0, 0, 0];
+casillas.fill(1, 1, 3);
+console.log(casillas); // 👉 [0, 1, 1, 0]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- copyWithin -->
+    <li>
+      <details id="m-copyWithin" data-method="copyWithin">
+        <summary><code>copyWithin()</code></summary>
+        <p class="resumen">Copia una parte del array dentro de sí mismo.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>copyWithin()</code> copia una sección del array en otra posición dentro del mismo array,
+            reemplazando los valores que estaban allí.  
+            Es como duplicar parte de una lista sobre sí misma.
+          </p>
+          <ul>
+            <li><em>Forma:</em> <code>arr.copyWithin(destino, inicio, fin?)</code></li>
+            <li><em>Modifica</em> el original.</li>
+            <li>No cambia el tamaño del array.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let numeros = [10, 20, 30, 40, 50];
+numeros.copyWithin(0, 3);
+// Copia desde posición 3 al inicio
+console.log(numeros); // 👉 [40, 50, 30, 40, 50]
+          </code>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+</section>
+
+
+    <!-- Métodos de unión, separación y conversión -->
+<!-- 🧩 ARRAYS — Métodos de unión, separación y conversión -->
+<section id="arr-union" class="categoria" aria-labelledby="h2-arr-union">
+  <h2 id="h2-arr-union" data-accordion="group">🔹 Métodos de unión, separación y conversión</h2>
+  <ul class="metodos" role="list" hidden>
+
+    <!-- concat -->
+    <li>
+      <details id="m-concat" data-method="concat">
+        <summary><code>concat()</code></summary>
+        <p class="resumen">Une dos o más arrays y devuelve uno nuevo.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>concat()</code> combina varios arrays en una sola “caja grande”, sin tocar las originales.
+            Es como juntar dos bandejas de frutas en una nueva sin alterar las anteriores.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> crea un nuevo array con todos los elementos de los arrays combinados.</li>
+            <li><em>Devuelve:</em> un nuevo array (los originales quedan iguales).</li>
+            <li><em>No modifica</em> los arrays originales.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>nuevo = arr1.concat(arr2, arr3...)</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let frutas = ["manzana", "pera"];
+let citricos = ["naranja", "limón"];
+
+let todas = frutas.concat(citricos);
+console.log(todas); // 👉 ["manzana", "pera", "naranja", "limón"]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- join -->
+    <li>
+      <details id="m-join" data-method="join">
+        <summary><code>join()</code></summary>
+        <p class="resumen">Convierte el array en un texto, separando los elementos con un símbolo.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>join()</code> une todos los elementos del array en una sola cadena de texto.
+            Puedes elegir el separador que quieras: una coma, un espacio o cualquier símbolo.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> transforma el array en una cadena.</li>
+            <li><em>Devuelve:</em> un texto con todos los elementos concatenados.</li>
+            <li><em>No modifica</em> el array original.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>arr.join(separador)</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let palabras = ["Hola", "mundo"];
+console.log(palabras.join(" "));   // 👉 "Hola mundo"
+console.log(palabras.join("-"));   // 👉 "Hola-mundo"
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- toString -->
+    <li>
+      <details id="m-toString" data-method="toString">
+        <summary><code>toString()</code></summary>
+        <p class="resumen">Convierte el array en texto separado por comas.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Muy parecido a <code>join()</code>, pero siempre usa la coma como separador.
+            Es útil para mostrar el contenido rápidamente sin preocuparte del formato.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> convierte el array a texto simple.</li>
+            <li><em>Separador fijo:</em> la coma (<code>,</code>).</li>
+            <li><em>No modifica</em> el array original.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let numeros = [1, 2, 3];
+console.log(numeros.toString()); // 👉 "1,2,3"
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- flat -->
+    <li>
+      <details id="m-flat" data-method="flat">
+        <summary><code>flat()</code></summary>
+        <p class="resumen">“Aplana” arrays anidados dentro de otros arrays.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Si tienes cajas dentro de cajas, <code>flat()</code> las abre y mete todo el contenido
+            en una sola capa.  
+            Puedes decidir cuántos niveles de profundidad aplanar.
+          </p>
+          <ul>
+            <li><em>Forma:</em> <code>arr.flat(profundidad = 1)</code></li>
+            <li><em>Devuelve:</em> un nuevo array aplanado.</li>
+            <li><em>No modifica</em> el original.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let numeros = [1, [2, 3], [4, [5]]];
+console.log(numeros.flat());    // 👉 [1, 2, 3, 4, [5]]
+console.log(numeros.flat(2));   // 👉 [1, 2, 3, 4, 5]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- flatMap -->
+    <li>
+      <details id="m-flatMap" data-method="flatMap">
+        <summary><code>flatMap()</code></summary>
+        <p class="resumen">Mapea y aplana en un solo paso.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Combina dos pasos en uno: primero usa <code>map()</code> para transformar los elementos,
+            y luego <code>flat()</code> para eliminar un nivel de anidación.
+            Es más eficiente cuando el resultado de tu <code>map()</code> devuelve arrays.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> transforma y aplana en una sola operación.</li>
+            <li><em>Devuelve:</em> un nuevo array.</li>
+            <li><em>No modifica</em> el original.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let frases = ["hola mundo", "buen día"];
+let palabras = frases.flatMap(f => f.split(" "));
+console.log(palabras); // 👉 ["hola", "mundo", "buen", "día"]
+          </code>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+</section>
+
+
+    <!-- Iteradores de arrays -->
+<!-- 🧩 ARRAYS — Iteradores de arrays -->
+<section id="arr-iteradores" class="categoria" aria-labelledby="h2-arr-iteradores">
+  <h2 id="h2-arr-iteradores" data-accordion="group">🔹 Iteradores de arrays</h2>
+  <ul class="metodos" role="list" hidden>
+
+    <!-- keys -->
+    <li>
+      <details id="m-keys" data-method="keys">
+        <summary><code>keys()</code></summary>
+        <p class="resumen">Devuelve un “iterador” con todos los índices (posiciones) del array.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>keys()</code> no devuelve los valores, sino las **posiciones** (índices) del array.  
+            Es como si te entregara un mapa que te muestra en qué lugar está cada cosa.
+          </p>
+          <p>
+            Lo que devuelve no es un array, sino un **iterador**, que puedes recorrer con un bucle
+            <code>for...of</code> para ver cada posición.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> genera los índices del array (0, 1, 2...)</li>
+            <li><em>Devuelve:</em> un iterador, no un array.</li>
+            <li><em>No modifica</em> el array.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let frutas = ["manzana", "pera", "banana"];
+
+for (let i of frutas.keys()) {
+  console.log(i);
+}
+// 👉 0
+// 👉 1
+// 👉 2
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- values -->
+    <li>
+      <details id="m-values" data-method="values">
+        <summary><code>values()</code></summary>
+        <p class="resumen">Devuelve un iterador con todos los valores del array.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>values()</code> te entrega cada valor que hay dentro del array, uno por uno, sin los índices.
+            Es como sacar los elementos de la caja en orden, uno detrás de otro.
+          </p>
+          <p>
+            Devuelve un **iterador**, así que normalmente se usa con <code>for...of</code> o con el
+            operador de propagación <code>[...arr.values()]</code> para convertirlo en array.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> recorre los valores del array.</li>
+            <li><em>Devuelve:</em> un iterador.</li>
+            <li><em>No modifica</em> el array.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let numeros = [10, 20, 30];
+
+for (let valor of numeros.values()) {
+  console.log(valor);
+}
+// 👉 10
+// 👉 20
+// 👉 30
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- entries -->
+    <li>
+      <details id="m-entries" data-method="entries">
+        <summary><code>entries()</code></summary>
+        <p class="resumen">Devuelve un iterador con pares [índice, valor].</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            <code>entries()</code> combina <code>keys()</code> y <code>values()</code>:
+            te da **pares [índice, valor]**.  
+            Es como mirar dentro de la caja y ver en qué posición está cada elemento.
+          </p>
+          <p>
+            También devuelve un iterador, que puedes recorrer con un <code>for...of</code>.
+          </p>
+          <ul>
+            <li><em>Qué hace:</em> devuelve pares [posición, contenido].</li>
+            <li><em>Devuelve:</em> un iterador.</li>
+            <li><em>No modifica</em> el array original.</li>
+          </ul>
+          <p><strong>Regla rápida:</strong> <code>for (let [i, v] of arr.entries())</code></p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+let frutas = ["manzana", "pera", "banana"];
+
+for (let [i, valor] of frutas.entries()) {
+  console.log(i, valor);
+}
+// 👉 0 "manzana"
+// 👉 1 "pera"
+// 👉 2 "banana"
+          </code>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+</section>
+
+
+  </section>
+
+  <!-- =========================
+       🧱 MÉTODOS DE OBJETOS
+  ========================== -->
+  <section id="objetos" aria-labelledby="titulo-objetos">
+    <h1 id="titulo-objetos">🧱 MÉTODOS DE OBJETOS (Object)</h1>
+
+<!-- 🧱 OBJETOS — Creación y propiedades -->
+<section id="obj-creacion-prop" class="categoria" aria-labelledby="h2-obj-creacion-prop">
+  <h2 id="h2-obj-creacion-prop" data-accordion="group">🔹 Creación y propiedades</h2>
+  <ul class="metodos" role="list" hidden>
+
+    <!-- ¿Qué es un Objeto? -->
+    <li>
+      <details id="intro-obj" data-info="intro">
+        <summary><code>¿Qué es un Objeto?</code></summary>
+        <p class="resumen">Un objeto es una “bolsa” de pares nombre → valor (propiedades) y funciones (métodos).</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Un objeto agrupa información relacionada usando <em>propiedades</em> (datos) y <em>métodos</em> (acciones).
+            Cada propiedad tiene un nombre (clave) y un valor. Las claves suelen ser texto; los valores pueden ser
+            números, cadenas, arrays, otros objetos o funciones.
+          </p>
+          <pre><code>
+const persona = {
+  nombre: "Ada",
+  edad: 36,
+  saludar() { return "Hola"; }
+};
+          </code></pre>
+          <p>Se accede con <code>persona.nombre</code> o <code>persona["nombre"]</code>.</p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const persona = { nombre: "Ada", edad: 36 };
+console.log(persona.nombre);     // 👉 "Ada"
+persona.altura = 1.65;
+console.log(persona.altura);     // 👉 1.65
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- Object.create -->
+    <li>
+      <details id="m-object-create" data-method="Object.create">
+        <summary><code>Object.create()</code></summary>
+        <p class="resumen">Crea un objeto nuevo eligiendo su prototipo (herencia) y descriptores iniciales.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Crea un objeto y le asigna como “modelo” (prototipo) otro objeto. Así hereda sus métodos/propiedades.
+            Opcionalmente puedes definir propiedades con descriptores (writable, enumerable, configurable, get/set).
+          </p>
+          <ul>
+            <li><em>Forma:</em> <code>Object.create(proto, descriptors?)</code></li>
+            <li><em>Útil para:</em> herencia simple sin clases, objetos “limpios” con <code>null</code> como prototipo.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const proto = { saluda() { return "Hola"; } };
+const o = Object.create(proto);
+o.saluda(); // 👉 "Hola"
+
+const sinProto = Object.create(null);
+sinProto.clave = 1; // objeto sin herencia
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- Object.assign -->
+    <li>
+      <details id="m-object-assign" data-method="Object.assign">
+        <summary><code>Object.assign()</code></summary>
+        <p class="resumen">Copia propiedades de uno o más objetos a un destino (muta el destino).</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Copia pares clave→valor de fuentes al objeto destino. Si hay claves repetidas, las últimas sobrescriben.
+            Solo copia <em>en superficie</em> (shallow copy): objetos anidados se comparten por referencia.
+          </p>
+          <ul>
+            <li><em>Forma:</em> <code>Object.assign(destino, ...fuentes)</code></li>
+            <li><em>Atención:</em> muta el objeto <code>destino</code>.</li>
+            <li><em>No profundo:</em> no clona recursivamente.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const destino = { a: 1 };
+const fuente = { b: 2 };
+Object.assign(destino, fuente);
+console.log(destino); // 👉 { a: 1, b: 2 }
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- structuredClone -->
+    <li>
+      <details id="m-structuredClone" data-method="structuredClone">
+        <summary><code>structuredClone()</code></summary>
+        <p class="resumen">Hace una copia profunda (deep clone) de un objeto compatible con el algoritmo estructurado.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Crea un clon <em>profundo</em>: duplica objetos anidados, arrays, Maps, Sets, etc. 
+            No mantiene funciones ni prototipos personalizados (siguiendo el algoritmo de clonación estructurada).
+          </p>
+          <ul>
+            <li><em>Qué clona bien:</em> objetos/arrays anidados, fechas, Maps/Sets (estructura y datos).</li>
+            <li><em>Limitaciones:</em> funciones, propiedades no clonables, prototipos personalizados no se conservan.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const original = { a: { b: 1 }, lista: [1,2,3] };
+const copia = structuredClone(original);
+copia.a.b = 99;
+console.log(original.a.b); // 👉 1  (no afectado)
+          </code>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+</section>
+
+
+<!-- 🧱 OBJETOS — Enumeración y extracción de datos -->
+<section id="obj-enumeracion-extraccion" class="categoria" aria-labelledby="h2-obj-enumeracion-extraccion">
+  <h2 id="h2-obj-enumeracion-extraccion" data-accordion="group">🔹 Enumeración y extracción de datos</h2>
+  <ul class="metodos" role="list" hidden>
+
+    <!-- Object.keys -->
+    <li>
+      <details id="m-object-keys" data-method="Object.keys">
+        <summary><code>Object.keys()</code></summary>
+        <p class="resumen">Devuelve un array con las claves propias (enumerables) del objeto.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>Solo devuelve las <em>propias</em> (no heredadas) y que sean enumerables.</p>
+          <ul>
+            <li><em>Útil para:</em> recorrer propiedades con <code>forEach/map</code>.</li>
+            <li><em>No incluye</em> símbolos ni no-enumerables.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+Object.keys({ x: 1, y: 2 }); // 👉 ["x","y"]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- Object.values -->
+    <li>
+      <details id="m-object-values" data-method="Object.values">
+        <summary><code>Object.values()</code></summary>
+        <p class="resumen">Devuelve un array con los valores de las claves propias (enumerables).</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>Paralelo a <code>keys()</code>, pero devuelve los valores.</p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+Object.values({ x: 1, y: 2 }); // 👉 [1, 2]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- Object.entries -->
+    <li>
+      <details id="m-object-entries" data-method="Object.entries">
+        <summary><code>Object.entries()</code></summary>
+        <p class="resumen">Devuelve un array de pares [clave, valor] de claves propias (enumerables).</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>Muy útil para convertir un objeto en algo fácil de recorrer o transformar.</p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+Object.entries({ x: 1, y: 2 }); // 👉 [["x",1],["y",2]]
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- Object.fromEntries -->
+    <li>
+      <details id="m-object-fromEntries" data-method="Object.fromEntries">
+        <summary><code>Object.fromEntries()</code></summary>
+        <p class="resumen">Convierte una lista de pares [clave, valor] en un objeto.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>La inversa de <code>Object.entries()</code>. Sirve para reconstruir objetos desde pares.</p>
+          <ul>
+            <li><em>Útil para:</em> transformar Maps o resultados de filtros/transformaciones.</li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const pares = [["x",1],["y",2]];
+Object.fromEntries(pares); // 👉 { x: 1, y: 2 }
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- Descriptores -->
+    <li>
+      <details id="m-object-getOwnPropertyDescriptor" data-method="Object.getOwnPropertyDescriptor">
+        <summary><code>Object.getOwnPropertyDescriptor()</code></summary>
+        <p class="resumen">Obtiene el “descriptor” (cómo se comporta) de una propiedad concreta.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>Muestra si la propiedad es enumerable, escribible, configurable, o si usa getters/setters.</p>
+          <ul>
+            <li><em>Forma:</em> <code>Object.getOwnPropertyDescriptor(obj, "clave")</code></li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const o = { x: 1 };
+Object.getOwnPropertyDescriptor(o, "x");
+// 👉 { value: 1, writable: true, enumerable: true, configurable: true }
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <li>
+      <details id="m-object-getOwnPropertyDescriptors" data-method="Object.getOwnPropertyDescriptors">
+        <summary><code>Object.getOwnPropertyDescriptors()</code></summary>
+        <p class="resumen">Devuelve los descriptores de todas las propiedades propias.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>Útil para clonar propiedades con sus atributos o para definir propiedades en otro objeto.</p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const descs = Object.getOwnPropertyDescriptors({ x: 1, y: 2 });
+// 👉 objeto con descriptores de x e y
+          </code>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+</section>
+
+
+<!-- 🧱 OBJETOS — Comprobaciones -->
+<section id="obj-comprobaciones" class="categoria" aria-labelledby="h2-obj-comprobaciones">
+  <h2 id="h2-obj-comprobaciones" data-accordion="group">🔹 Comprobaciones</h2>
+  <ul class="metodos" role="list" hidden>
+
+    <!-- Object.hasOwn -->
+    <li>
+      <details id="m-object-hasOwn" data-method="Object.hasOwn">
+        <summary><code>Object.hasOwn()</code></summary>
+        <p class="resumen">Comprueba si el objeto tiene una propiedad propia (no heredada).</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>Método moderno para sustituir <code>obj.hasOwnProperty</code> de forma segura.</p>
+          <ul>
+            <li><em>Forma:</em> <code>Object.hasOwn(obj, "clave")</code></li>
+            <li><em>Devuelve:</em> <code>true</code>/<code>false</code></li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const o = Object.create({ heredada: 1 });
+o.propia = 2;
+Object.hasOwn(o, "propia");   // 👉 true
+Object.hasOwn(o, "heredada"); // 👉 false
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- Object.is -->
+    <li>
+      <details id="m-object-is" data-method="Object.is">
+        <summary><code>Object.is()</code></summary>
+        <p class="resumen">Compara dos valores con reglas precisas (trata NaN como igual, y +0/-0 distinto).</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Similar a <code>===</code>, pero:
+            <ul>
+              <li><code>Object.is(NaN, NaN)</code> es <code>true</code> (con <code>===</code> es false).</li>
+              <li>Diferecia <code>+0</code> y <code>-0</code> (con <code>===</code> son iguales).</li>
+            </ul>
+          </p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+Object.is(NaN, NaN); // 👉 true
+Object.is(+0, -0);   // 👉 false
+1 === 1;             // 👉 true   (igual que Object.is(1,1))
+          </code>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+</section>
+
+
+<!-- 🧱 OBJETOS — Comprobaciones -->
+<section id="obj-comprobaciones" class="categoria" aria-labelledby="h2-obj-comprobaciones">
+  <h2 id="h2-obj-comprobaciones" data-accordion="group">🔹 Comprobaciones</h2>
+  <ul class="metodos" role="list" hidden>
+
+    <!-- Object.hasOwn -->
+    <li>
+      <details id="m-object-hasOwn" data-method="Object.hasOwn">
+        <summary><code>Object.hasOwn()</code></summary>
+        <p class="resumen">Comprueba si el objeto tiene una propiedad propia (no heredada).</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>Método moderno para sustituir <code>obj.hasOwnProperty</code> de forma segura.</p>
+          <ul>
+            <li><em>Forma:</em> <code>Object.hasOwn(obj, "clave")</code></li>
+            <li><em>Devuelve:</em> <code>true</code>/<code>false</code></li>
+          </ul>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const o = Object.create({ heredada: 1 });
+o.propia = 2;
+Object.hasOwn(o, "propia");   // 👉 true
+Object.hasOwn(o, "heredada"); // 👉 false
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- Object.is -->
+    <li>
+      <details id="m-object-is" data-method="Object.is">
+        <summary><code>Object.is()</code></summary>
+        <p class="resumen">Compara dos valores con reglas precisas (trata NaN como igual, y +0/-0 distinto).</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Similar a <code>===</code>, pero:
+            <ul>
+              <li><code>Object.is(NaN, NaN)</code> es <code>true</code> (con <code>===</code> es false).</li>
+              <li>Diferecia <code>+0</code> y <code>-0</code> (con <code>===</code> son iguales).</li>
+            </ul>
+          </p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+Object.is(NaN, NaN); // 👉 true
+Object.is(+0, -0);   // 👉 false
+1 === 1;             // 👉 true   (igual que Object.is(1,1))
+          </code>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+</section>
+
+
+<!-- 🧱 OBJETOS — Prototipos y herencia -->
+<section id="obj-prototipos-herencia" class="categoria" aria-labelledby="h2-obj-prototipos-herencia">
+  <h2 id="h2-obj-prototipos-herencia" data-accordion="group">🔹 Prototipos y herencia</h2>
+  <ul class="metodos" role="list" hidden>
+
+    <!-- getPrototypeOf -->
+    <li>
+      <details id="m-object-getPrototypeOf" data-method="Object.getPrototypeOf">
+        <summary><code>Object.getPrototypeOf()</code></summary>
+        <p class="resumen">Devuelve el prototipo (objeto del que hereda) de un objeto.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            En JavaScript la herencia se basa en prototipos. Este método te permite ver cuál es el “modelo” que
+            tu objeto está usando para heredar métodos/propiedades.
+          </p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const o = {};
+Object.getPrototypeOf(o) === Object.prototype; // 👉 true
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- setPrototypeOf -->
+    <li>
+      <details id="m-object-setPrototypeOf" data-method="Object.setPrototypeOf">
+        <summary><code>Object.setPrototypeOf()</code></summary>
+        <p class="resumen">Cambia el prototipo de un objeto.</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Permite reasignar el prototipo de un objeto existente. Úsalo con cuidado:
+            puede afectar al rendimiento; normalmente es mejor diseñar la herencia desde el inicio con
+            <code>Object.create</code> o clases.
+          </p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const proto = { saluda() { return "hola"; } };
+const o = {};
+Object.setPrototypeOf(o, proto);
+o.saluda(); // 👉 "hola"
+          </code>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+</section>
+
+
+<!-- 🧱 OBJETOS — Conversión y representación -->
+<section id="obj-conversion-representacion" class="categoria" aria-labelledby="h2-obj-conversion-representacion">
+  <h2 id="h2-obj-conversion-representacion" data-accordion="group">🔹 Conversión y representación</h2>
+  <ul class="metodos" role="list" hidden>
+
+    <!-- Object.prototype.toString (nota conceptual) -->
+    <li>
+      <details id="m-object-tostring" data-method="Object.prototype.toString">
+        <summary><code>toString()</code> (de Object.prototype)</summary>
+        <p class="resumen">Representación en texto genérica del objeto (se puede sobreescribir).</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Todos los objetos heredan <code>toString()</code> de <code>Object.prototype</code>.
+            Por defecto devuelve algo como <code>"[object Object]"</code>.  
+            Puedes definir tu propia versión en tus objetos/clases para mostrar algo más útil.
+          </p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const usuario = {
+  nombre: "Ada",
+  toString() { return `Usuario(${this.nombre})`; }
+};
+String(usuario); // 👉 "Usuario(Ada)"
+          </code>
+        </div>
+      </details>
+    </li>
+
+    <!-- Object.fromEntries / Object.entries combinación típica -->
+    <li>
+      <details id="m-obj-maplike" data-pattern="convert">
+        <summary><code>entries() ↔ fromEntries()</code> (patrón de conversión)</summary>
+        <p class="resumen">Convierte objeto → pares → objeto (útil para transformar claves/valores).</p>
+
+        <div class="block explicacion">
+          <strong>Explicación:</strong>
+          <p>
+            Patrón común: conviertes a pares con <code>Object.entries()</code>, filtras o transformas,
+            y reconstruyes con <code>Object.fromEntries()</code>.
+          </p>
+        </div>
+
+        <div class="block ejemplo">
+          <strong>Ejemplo:</strong>
+          <code>
+const usuario = { nombre: "Ada", activo: true, edad: 36 };
+
+// Quitar propiedades con valor falsy
+const limpiado = Object.fromEntries(
+  Object.entries(usuario).filter(([_, v]) => Boolean(v))
+);
+console.log(limpiado); // 👉 { nombre: "Ada", activo: true, edad: 36 }
+          </code>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+</section>
+
+
+  </section>
+</main>
+
+<footer>
+  <p>Base funcional organizada por categorías. ©</p>
+</footer>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
